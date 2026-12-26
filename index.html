@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BONVIEU59</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+ box-sizing: border-box;
+ -webkit-tap-highlight-color: transparent;
+}
+
+body {
+ margin: 0;
+ min-height: 100dvh;
+ background: #251039;
+ color: white;
+ font-family: system-ui, sans-serif;
+}
+
+.background {
+ position: fixed;
+ inset: 0;
+ z-index: -1;
+ background:
+ linear-gradient(transparent,#200d39aa),
+ url('decor.png') center top / cover no-repeat,
+ linear-gradient(145deg,#fa932a,#8529c8,#251039);
+}
+
+main {
+ max-width: 700px;
+ margin: auto;
+ padding: 18px 16px 120px;
+}
+
+.logo {
+ font-size: clamp(32px,9vw,56px);
+ font-weight: 1000;
+ text-align: center;
+ color: #ffda65;
+ -webkit-text-stroke: 1px #713496;
+ text-shadow: 0 4px #54207e,
+ 0 0 25px #ff8b38;
+}
+
+.page {
+ display: none;
+}
+
+.page.active {
+ display: block;
+ animation: arrive .35s ease;
+}
+
+@keyframes arrive {
+ from {
+ opacity: 0;
+ transform: translateY(12px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
+}
+
+.hero {
+ width: 100%;
+ border-radius: 30px;
+ border: 2px solid #ffc45a;
+ box-shadow: 0 0 25px #a84bff88;
+ display: block;
+}
+
+.glass {
+ background: #20132cbd;
+ backdrop-filter: blur(18px);
+ -webkit-backdrop-filter: blur(18px);
+ border: 1px solid #ffcb6877;
+ border-radius: 26px;
+ padding: 22px;
+ margin-top: 20px;
+ box-shadow: 0 8px 25px #0005;
+}
+
+h2 {
+ color: #ffda78;
+ margin-top: 0;
+}
+
+p {
+ line-height: 1.6;
+}
+
+nav {
+ position: fixed;
+ bottom: calc(12px + env(safe-area-inset-bottom));
+ left: 50%;
+ transform: translateX(-50%);
+ width: calc(100% - 24px);
+ max-width: 650px;
+ display: flex;
+ padding: 7px;
+ gap: 5px;
+ background: #191323e8;
+ backdrop-filter: blur(22px);
+ -webkit-backdrop-filter: blur(22px);
+ border: 1px solid #ffc96699;
+ border-radius: 30px;
+ box-shadow: 0 0 25px #9b42ff66;
+ z-index: 100;
+}
+
+nav button {
+ flex: 1;
+ min-width: 0;
+ border: 1px solid transparent;
+ border-radius: 23px;
+ background: transparent;
+ color: #ddd1e8;
+ padding: 12px 2px;
+ font-size: 11px;
+ font-weight: 700;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 7px;
+ transition: .25s;
+ cursor: pointer;
+}
+
+nav button.active {
+ color: #ffe28c;
+ background: linear-gradient(145deg,#854cc9,#493171);
+ border-color: #e9b957;
+ box-shadow: 0 0 15px #a75aff88;
+}
+
+nav button:active {
+ transform: scale(.90);
+}
+
+nav svg {
+ width: 25px;
+ height: 25px;
+ fill: none;
+ stroke: currentColor;
+ stroke-width: 1.8;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+}
+
+.spark {
+ position: fixed;
+ width: 5px;
+ height: 5px;
+ background: #fff3a0;
+ border-radius: 50%;
+ box-shadow: 0 0 12px 4px #ffba39;
+ pointer-events: none;
+ animation: fly 5s infinite alternate;
+ z-index: 2;
+}
+
+@keyframes fly {
+ from {
+ transform: translate(0,0);
+ opacity: .15;
+ }
+ to {
+ transform: translate(20px,-65px);
+ opacity: .9;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ * {
+ animation: none !important;
+ transition: none !important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<main>
+
+<section id="accueil" class="page active">
+ <h1 class="logo">BONVIEU59</h1>
+ <img class="hero" src="decor.png"
+ alt="Illustration BONVIEU59">
+
+ <div class="glass">
+  <h2>Bienvenue chez le Bon Vieu !</h2>
+  <p>Découvre notre univers illustré,
+  inspiré des montagnes et des couchers
+  de soleil.</p>
+ </div>
+</section>
+
+<section id="produits" class="page">
+ <h1 class="logo">Produits</h1>
+ <div class="glass">
+  <h2>Présentation informative</h2>
+  <p>Les informations et les médias
+  seront ajoutés prochainement.</p>
+ </div>
+</section>
+
+<section id="infos" class="page">
+ <h1 class="logo">Infos</h1>
+ <div class="glass">
+  <h2>L'univers BONVIEU59</h2>
+  <p>Une identité originale, entre
+  illustration cartoon, montagnes
+  et couleurs chaleureuses.</p>
+  <p>Contenu destiné aux adultes.</p>
+ </div>
+</section>
+
+<section id="reseaux" class="page">
+ <h1 class="logo">Réseaux</h1>
+ <div class="glass">
+  <h2>Notre communauté</h2>
+  <p>Retrouve ici les actualités
+  et informations de la marque.</p>
+ </div>
+</section>
+
+</main>
+
+<nav aria-label="Navigation principale">
+
+<button class="active"
+ onclick="openPage('accueil',this)">
+ <svg viewBox="0 0 24 24">
+  <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
+ </svg>
+ Accueil
+</button>
+
+<button onclick="openPage('produits',this)">
+ <svg viewBox="0 0 24 24">
+  <rect x="3" y="3" width="7" height="7" rx="2"/>
+  <rect x="14" y="3" width="7" height="7" rx="2"/>
+  <rect x="3" y="14" width="7" height="7" rx="2"/>
+  <rect x="14" y="14" width="7" height="7" rx="2"/>
+ </svg>
+ Produits
+</button>
+
+<button onclick="openPage('infos',this)">
+ <svg viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 11V17M12 7V7.2"/>
+ </svg>
+ Infos
+</button>
+
+<button onclick="openPage('reseaux',this)">
+ <svg viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9"/>
+  <ellipse cx="12" cy="12" rx="4" ry="9"/>
+  <path d="M3 12H21"/>
+ </svg>
+ Réseaux
+</button>
+
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+}
+
+function openPage(id,button){
+ document.querySelectorAll('.page')
+ .forEach(p=>p.classList.remove('active'));
+
+ document.querySelectorAll('nav button')
+ .forEach(b=>b.classList.remove('active'));
+
+ document.getElementById(id)
+ .classList.add('active');
+
+ button.classList.add('active');
+
+ window.scrollTo(0,0);
+
+ tg?.HapticFeedback?.impactOccurred('light');
+}
+
+for(let i=0;i<18;i++){
+ const spark=document.createElement('span');
+ spark.className='spark';
+ spark.style.left=Math.random()*100+'%';
+ spark.style.top=Math.random()*90+'%';
+ spark.style.animationDelay=Math.random()*5+'s';
+ document.body.appendChild(spark);
+}
+</script>
+
+</body>
+</html>
